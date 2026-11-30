@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCF Upgrade Pre-Check Checklist | Hybrid Rack</title>
+<meta name="description" content="A field checklist to run before any VMware Cloud Foundation upgrade.">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">hybridrack</a>
+  <nav><a href="/blog/">Articles</a><a href="/about.html">About</a></nav>
+</div></header>
+
+<main class="wrap">
+  <article>
+    <h1>VCF Upgrade Pre-Check Checklist</h1>
+    <p class="meta"><span class="tag">Upgrades</span><span class="tag">Field notes</span> November 30, 2026</p>
+
+    <p>Most failed or stalled VMware Cloud Foundation (VCF) upgrades are decided before the upgrade starts. This is the checklist to walk through first.</p>
+
+    <p class="note">Always confirm details against the official release notes and the Broadcom interoperability and compatibility guides for your exact source and target versions.</p>
+
+    <h2>1. Confirm the upgrade path</h2>
+    <ul>
+      <li>Verify your current version can upgrade directly to the target, or whether an interim version is required.</li>
+      <li>Check the bill of materials for the target release: SDDC Manager, vCenter, ESXi, NSX, vSAN.</li>
+      <li>Check hardware and firmware against the compatibility guide, including drivers and HCL for NICs, HBAs and storage.</li>
+      <li>Check that add-on products (backup, monitoring, third-party plugins) support the target version.</li>
+    </ul>
+
+    <h2>2. Check environment health</h2>
+    <ul>
+      <li>Resolve all open alarms and failed tasks in SDDC Manager and vCenter.</li>
+      <li>Confirm forward and reverse DNS for every component.</li>
+      <li>Confirm NTP is in sync across hosts and appliances.</li>
+      <li>Check certificate expiry dates, and expiry or lockout on service and root accounts.</li>
+      <li>Check free space on appliance filesystems and datastores, and vSAN health.</li>
+      <li>Confirm hosts can enter maintenance mode: DRS settings, no pinned or passthrough VMs, enough spare capacity.</li>
+    </ul>
+
+    <h2>3. Back up first</h2>
+    <ul>
+      <li>Take file-based backups of SDDC Manager, vCenter and NSX Manager.</li>
+      <li>Take VM-level snapshots or backups where policy allows, and record where they are.</li>
+      <li>Export configuration you may need later, such as host profiles and distributed switch settings.</li>
+    </ul>
+
+    <h2>4. Run the built-in pre-checks</h2>
+    <p>Run the upgrade pre-check from SDDC Manager for the domain, and fix every error before scheduling. Treat warnings as questions to answer, not noise to ignore.</p>
+
+    <h2>5. Stage and schedule</h2>
+    <ul>
+      <li>Download the upgrade bundles ahead of the window.</li>
+      <li>Pick a window with a rollback decision point, and write down who decides.</li>
+      <li>Upgrade the management domain before workload domains, following the order shown in SDDC Manager.</li>
+    </ul>
+
+    <h2>Field tip</h2>
+    <p>Keep a running log during the upgrade with timestamps, task IDs and any workarounds. It saves hours if you need support, and it becomes the start of your next runbook.</p>
+  </article>
+</main>
+
+<footer class="site"><div class="wrap">&copy; 2026 hybridrack.com</div></footer>
+</body>
+</html>

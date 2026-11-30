@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCF Deployment Prerequisites | Hybrid Rack</title>
+<meta name="description" content="What to have ready before starting a VMware Cloud Foundation bring-up.">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">hybridrack</a>
+  <nav><a href="/blog/">Articles</a><a href="/about.html">About</a></nav>
+</div></header>
+
+<main class="wrap">
+  <article>
+    <h1>VCF Deployment Prerequisites</h1>
+    <p class="meta"><span class="tag">Deployment</span><span class="tag">How-to</span> November 30, 2026</p>
+
+    <p>A clean VMware Cloud Foundation (VCF) bring-up is mostly preparation. Most bring-up failures trace back to network, DNS or host readiness problems that could have been caught the week before.</p>
+
+    <p class="note">Requirements change between releases. Use the planning and preparation workbook and the release notes for your target version as the source of truth.</p>
+
+    <h2>1. Plan the design first</h2>
+    <ul>
+      <li>Decide the domain layout: management domain size, workload domains, and the storage type for each.</li>
+      <li>Fill in the planning and preparation workbook completely before touching hardware.</li>
+      <li>Agree the IP plan, VLAN IDs, naming and ownership with the network and security teams.</li>
+    </ul>
+
+    <h2>2. Network readiness</h2>
+    <ul>
+      <li>VLANs created and trunked to every host uplink: management, vMotion, vSAN (if used), host overlay (TEP) and any edge or uplink VLANs.</li>
+      <li>MTU set consistently end to end. Jumbo frames are typically required for overlay and storage networks, so test with large-packet pings across the full path.</li>
+      <li>Routing in place between the management network and the other networks.</li>
+      <li>A DHCP or static pool plan for host TEPs.</li>
+    </ul>
+
+    <h2>3. DNS, NTP and certificates</h2>
+    <ul>
+      <li>Forward and reverse DNS records for every host and appliance, resolved from the deployment tooling.</li>
+      <li>Reliable NTP sources reachable from all hosts and appliances.</li>
+      <li>A certificate approach decided in advance: built-in CA or your enterprise CA.</li>
+    </ul>
+
+    <h2>4. Host readiness</h2>
+    <ul>
+      <li>ESXi version, build, firmware and drivers match the compatibility requirements for the target VCF release.</li>
+      <li>Hosts imaged consistently, with correct root password, SSH and NTP settings.</li>
+      <li>Disks clean and eligible for vSAN, with no leftover partitions.</li>
+      <li>Hardware identical across hosts in the same cluster wherever possible.</li>
+    </ul>
+
+    <h2>5. Licenses and downloads</h2>
+    <ul>
+      <li>License keys or entitlements available and valid for the target version.</li>
+      <li>Installer media and deployment tooling downloaded and checksummed ahead of time.</li>
+      <li>Outbound access or offline depot plan for downloading update bundles.</li>
+    </ul>
+
+    <h2>Field tip</h2>
+    <p>Run a validation pass before the real run, and read every warning. A validation error you fix on Tuesday is far cheaper than a failed bring-up on Friday.</p>
+  </article>
+</main>
+
+<footer class="site"><div class="wrap">&copy; 2026 hybridrack.com</div></footer>
+</body>
+</html>
