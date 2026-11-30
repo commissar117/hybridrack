@@ -2,93 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Troubleshooting VCF Bring-Up Failures | Hybrid Rack</title>
-<meta name="description" content="Common causes of VMware Cloud Foundation bring-up failures and how to narrow them down.">
-<link rel="stylesheet" href="/assets/style.css">
+<title>Moved | Hybrid Rack</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://blog.hybridrack.com/articles/vcf-bringup-troubleshooting.html">
+<meta http-equiv="refresh" content="0; url=/articles/vcf-bringup-troubleshooting.html">
 </head>
 <body>
-<header class="site"><div class="wrap">
-  <a class="logo" href="/">hybridrack</a>
-  <nav><a href="/blog/">Articles</a><a href="/search.html">Search</a><a href="/about.html">About</a></nav>
-</div></header>
-
-<main class="wrap">
-  <article>
-    <h1>Troubleshooting VCF Bring-Up Failures</h1>
-    <p class="meta"><span class="tag">Troubleshooting</span><span class="tag">Field notes</span> November 30, 2026</p>
-
-    <p>When a bring-up fails, resist the urge to retry straight away. Work out which stage failed and why, then fix the cause. The same handful of causes show up again and again.</p>
-
-    <p class="note">These are common patterns, not an exhaustive list. For anything unclear, collect logs and open a support case with the failed task details.</p>
-
-    <h2>A method that works</h2>
-    <ol>
-      <li>Note the exact failed task and its error message in the bring-up UI.</li>
-      <li>Find the matching component logs, and read the first error, not the last one.</li>
-      <li>Reproduce the problem by hand where you can, such as a ping, a DNS lookup or a login.</li>
-      <li>Fix one thing at a time, then retry from the failed step.</li>
-    </ol>
-
-    <h2>Common causes</h2>
-    <h2>DNS</h2>
-    <ul>
-      <li>Missing or mismatched forward or reverse records, or a typo in the FQDN.</li>
-      <li>The DNS server not reachable from the management network.</li>
-      <li>Check with <code>nslookup</code> from the deployment appliance, in both directions.</li>
-    </ul>
-
-    <h2>MTU and VLAN mismatches</h2>
-    <ul>
-      <li>Overlay or storage traffic failing because jumbo frames are not enabled on every hop.</li>
-      <li>A VLAN missing from a switch port or a trunk.</li>
-      <li>Test with large pings using the do-not-fragment flag between host TEPs.</li>
-    </ul>
-
-    <h2>Time sync</h2>
-    <ul>
-      <li>Hosts and appliances drifting apart, which breaks certificates and authentication.</li>
-      <li>Confirm all components use the same NTP sources and are in sync.</li>
-    </ul>
-
-    <h2>Host state</h2>
-    <ul>
-      <li>Wrong ESXi build, driver or firmware for the target release.</li>
-      <li>Disks with old partitions, so vSAN cannot claim them.</li>
-      <li>Leftover configuration from a previous attempt. Reimage the host rather than patching it by hand.</li>
-    </ul>
-
-    <h2>Credentials and certificates</h2>
-    <ul>
-      <li>Passwords that do not meet complexity rules, or contain characters the tooling handles badly.</li>
-      <li>Host certificates generated before the hostname was final, so they do not match the FQDN.</li>
-    </ul>
-
-    <h2>Field tip</h2>
-    <p>Keep a short log of every failure and its fix. After two or three projects it becomes your own troubleshooting guide.</p>
-  </article>
-
-  <section class="comments">
-    <h2>Comments</h2>
-    <p class="meta">Comments use GitHub Discussions. Sign in with a GitHub account to join in.</p>
-    <script src="https://giscus.app/client.js"
-      data-repo="commissar117/hybridrack"
-      data-repo-id="R_kgDOWBqV3w"
-      data-category="Announcements"
-      data-category-id="DIC_kwDOWBqV384DMV5L"
-      data-mapping="pathname"
-      data-strict="1"
-      data-reactions-enabled="1"
-      data-emit-metadata="0"
-      data-input-position="top"
-      data-theme="preferred_color_scheme"
-      data-lang="en"
-      crossorigin="anonymous"
-      async></script>
-  </section>
-</main>
-
-<footer class="site"><div class="wrap">&copy; 2026 hybridrack.com</div></footer>
-<script data-goatcounter="https://hybridrack.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<p>This page has moved to <a href="/articles/vcf-bringup-troubleshooting.html">/articles/vcf-bringup-troubleshooting.html</a>.</p>
 </body>
 </html>

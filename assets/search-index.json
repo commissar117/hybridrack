@@ -1,7 +1,7 @@
 [
  {
   "title": "Troubleshooting VCF Bring-Up Failures",
-  "url": "/blog/vcf-bringup-troubleshooting.html",
+  "url": "/articles/vcf-bringup-troubleshooting.html",
   "description": "Common causes of VMware Cloud Foundation bring-up failures and how to narrow them down.",
   "tags": [
    "Troubleshooting",
@@ -12,7 +12,7 @@
  },
  {
   "title": "VCF Deployment Prerequisites",
-  "url": "/blog/vcf-deployment-prerequisites.html",
+  "url": "/articles/vcf-deployment-prerequisites.html",
   "description": "What to have ready before starting a VMware Cloud Foundation bring-up.",
   "tags": [
    "Deployment",
@@ -23,7 +23,7 @@
  },
  {
   "title": "VCF Upgrade Day Runbook",
-  "url": "/blog/vcf-upgrade-day-runbook.html",
+  "url": "/articles/vcf-upgrade-day-runbook.html",
   "description": "A step-by-step runbook for the day of a VMware Cloud Foundation upgrade.",
   "tags": [
    "Upgrades",
@@ -34,7 +34,7 @@
  },
  {
   "title": "VCF Upgrade Pre-Check Checklist",
-  "url": "/blog/vcf-upgrade-precheck-checklist.html",
+  "url": "/articles/vcf-upgrade-precheck-checklist.html",
   "description": "A field checklist to run before any VMware Cloud Foundation upgrade.",
   "tags": [
    "Upgrades",

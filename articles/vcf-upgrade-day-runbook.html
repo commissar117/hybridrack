@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCF Upgrade Day Runbook | Hybrid Rack</title>
+<meta name="description" content="A step-by-step runbook for the day of a VMware Cloud Foundation upgrade.">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">hybridrack</a>
+  <nav><a href="/articles/">Articles</a><a href="/search.html">Search</a><a href="/about.html">About</a></nav>
+</div></header>
+
+<main class="wrap">
+  <article>
+    <h1>VCF Upgrade Day Runbook</h1>
+    <p class="meta"><span class="tag">Upgrades</span><span class="tag">Runbook</span> November 30, 2026</p>
+
+    <p>This is the sequence to follow on the day itself, once the <a href="/articles/vcf-upgrade-precheck-checklist.html">pre-check checklist</a> is done.</p>
+
+    <p class="note">The exact order and steps depend on your source and target versions. Follow the order SDDC Manager presents for your environment.</p>
+
+    <h2>Before the window</h2>
+    <ol>
+      <li>Confirm everyone is on the call and the change is approved.</li>
+      <li>Re-run the pre-checks. Anything that changed since last time needs a decision.</li>
+      <li>Confirm fresh backups exist and note their location and time.</li>
+      <li>Announce the start to stakeholders.</li>
+    </ol>
+
+    <h2>During the upgrade</h2>
+    <ol>
+      <li>Start with the management domain, then move to workload domains.</li>
+      <li>Apply each component in the order SDDC Manager lists, and let each finish fully before starting the next.</li>
+      <li>Watch task progress and host maintenance mode. If a host will not drain, find the blocking VM instead of forcing it.</li>
+      <li>After each component, check health and alarms before continuing.</li>
+      <li>Log timestamps, task IDs and anything unexpected.</li>
+    </ol>
+
+    <h2>If something fails</h2>
+    <ul>
+      <li>Stop and read the error. Do not retry blindly.</li>
+      <li>Check whether the failure is transient, such as a timeout, or real, such as a failed check.</li>
+      <li>Reach the rollback decision point you agreed beforehand, and decide with the named owner.</li>
+      <li>Collect logs before changing anything, in case you need support.</li>
+    </ul>
+
+    <h2>After the upgrade</h2>
+    <ol>
+      <li>Run a full health check across SDDC Manager, vCenter, NSX and vSAN.</li>
+      <li>Test the basics: vMotion, a VM power cycle, network connectivity through the overlay, backup jobs.</li>
+      <li>Check that integrations still work, such as monitoring, backup and authentication.</li>
+      <li>Update documentation with the new versions and anything you changed.</li>
+      <li>Send the close-out note, with versions, duration and open items.</li>
+    </ol>
+
+    <h2>Field tip</h2>
+    <p>Do a short retrospective within a week. What took longer than planned? What would you check earlier next time? Feed the answers back into your checklist.</p>
+  </article>
+
+  <section class="comments">
+    <h2>Comments</h2>
+    <p class="meta">Comments use GitHub Discussions. Sign in with a GitHub account to join in.</p>
+    <script src="https://giscus.app/client.js"
+      data-repo="commissar117/hybridrack"
+      data-repo-id="R_kgDOWBqV3w"
+      data-category="Announcements"
+      data-category-id="DIC_kwDOWBqV384DMV5L"
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="preferred_color_scheme"
+      data-lang="en"
+      crossorigin="anonymous"
+      async></script>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">&copy; 2026 hybridrack.com</div></footer>
+<script data-goatcounter="https://hybridrack.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

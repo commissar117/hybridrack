@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build assets/search-index.json from the articles in blog/.
+"""Build assets/search-index.json from the articles in articles/.
 
 Run from anywhere:  python3 tools/build-index.py
 Re-run after adding or editing an article, before committing.
@@ -70,7 +70,7 @@ class ArticleParser(HTMLParser):
 
 def main():
     entries = []
-    for path in sorted((ROOT / "blog").glob("*.html")):
+    for path in sorted((ROOT / "articles").glob("*.html")):
         if path.name == "index.html":
             continue
         p = ArticleParser()
@@ -79,7 +79,7 @@ def main():
         date = re.sub(r"\s+", " ", p.date).strip()
         entries.append({
             "title": p.title.strip(),
-            "url": f"/blog/{path.name}",
+            "url": f"/articles/{path.name}",
             "description": p.description,
             "tags": [t for t in p.tags if t],
             "date": date,
