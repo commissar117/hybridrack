@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search | Hybrid Rack</title>
+<meta name="description" content="Search Hybrid Rack articles by keyword.">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">hybridrack</a>
+  <nav><a href="/blog/">Articles</a><a href="/search.html">Search</a><a href="/about.html">About</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="prose">
+    <h1 class="page-title">Search</h1>
+    <form id="search-form" role="search" autocomplete="off">
+      <input id="q" type="search" placeholder="Search articles, e.g. DNS, upgrade, vSAN" aria-label="Search articles" autofocus>
+    </form>
+    <p id="status" class="meta" aria-live="polite"></p>
+    <ul id="results" class="post-list results"></ul>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">&copy; 2026 hybridrack.com &middot; Independent site, views are my own.</div></footer>
+
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var form = document.getElementById('search-form');
+  var status = document.getElementById('status');
+  var list = document.getElementById('results');
+  var index = [];
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+    });
+  }
+  function words(q) {
+    return q.toLowerCase().split(/[^a-z0-9.+_-]+/).filter(function (w) { return w.length > 1; });
+  }
+  function count(hay, w) {
+    var n = 0, i = hay.indexOf(w);
+    while (i !== -1) { n++; i = hay.indexOf(w, i + w.length); }
+    return n;
+  }
+  function score(item, terms) {
+    var t = item.title.toLowerCase(), g = item.tags.join(' ').toLowerCase(),
+        d = item.description.toLowerCase(), b = item.body.toLowerCase(), s = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var w = terms[i], hit = 0;
+      hit += count(t, w) * 8 + count(g, w) * 5 + count(d, w) * 3 + Math.min(count(b, w), 5);
+      if (!hit) return 0; // every word must match somewhere
+      s += hit;
+    }
+    return s;
+  }
+  function snippet(item, terms) {
+    var b = item.body, low = b.toLowerCase(), pos = -1;
+    for (var i = 0; i < terms.length && pos < 0; i++) pos = low.indexOf(terms[i]);
+    if (pos < 0) return item.description;
+    var start = Math.max(0, pos - 60), end = Math.min(b.length, pos + 140);
+    return (start > 0 ? '…' : '') + b.slice(start, end) + (end < b.length ? '…' : '');
+  }
+  function mark(text, terms) {
+    var out = esc(text);
+    terms.forEach(function (w) {
+      var re = new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      out = out.replace(re, '<mark>$1</mark>');
+    });
+    return out;
+  }
+  function render(q) {
+    var terms = words(q);
+    list.innerHTML = '';
+    if (!terms.length) { status.textContent = index.length + ' articles. Type a keyword to search.'; return; }
+    var hits = index.map(function (it) { return {it: it, s: score(it, terms)}; })
+      .filter(function (h) { return h.s > 0; })
+      .sort(function (a, b) { return b.s - a.s; });
+    status.textContent = hits.length + (hits.length === 1 ? ' result' : ' results') + ' for “' + q + '”';
+    hits.forEach(function (h) {
+      var li = document.createElement('li');
+      li.innerHTML = '<div class="body"><span class="tag">' + esc(h.it.tags.join(' / ')) + '</span>' +
+        '<span class="meta">' + esc(h.it.date) + '</span><br>' +
+        '<a class="title" href="' + esc(h.it.url) + '">' + mark(h.it.title, terms) + '</a>' +
+        '<p>' + mark(snippet(h.it, terms), terms) + '</p></div>';
+      list.appendChild(li);
+    });
+  }
+  function update() {
+    var q = input.value.trim();
+    render(q);
+    try { history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname); } catch (e) {}
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); update(); });
+  input.addEventListener('input', update);
+
+  fetch('/assets/search-index.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      index = data;
+      var q = new URLSearchParams(location.search).get('q') || '';
+      input.value = q;
+      render(q);
+    })
+    .catch(function () { status.textContent = 'Search is unavailable right now.'; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+[
+ {
+  "title": "Troubleshooting VCF Bring-Up Failures",
+  "url": "/blog/vcf-bringup-troubleshooting.html",
+  "description": "Common causes of VMware Cloud Foundation bring-up failures and how to narrow them down.",
+  "tags": [
+   "Troubleshooting",
+   "Field notes"
+  ],
+  "date": "November 30, 2026",
+  "body": "When a bring-up fails, resist the urge to retry straight away. Work out which stage failed and why, then fix the cause. The same handful of causes show up again and again. These are common patterns, not an exhaustive list. For anything unclear, collect logs and open a support case with the failed task details. A method that works Note the exact failed task and its error message in the bring-up UI. Find the matching component logs, and read the first error, not the last one. Reproduce the problem by hand where you can, such as a ping, a DNS lookup or a login. Fix one thing at a time, then retry from the failed step. Common causes DNS Missing or mismatched forward or reverse records, or a typo in the FQDN. The DNS server not reachable from the management network. Check with nslookup from the deployment appliance, in both directions. MTU and VLAN mismatches Overlay or storage traffic failing because jumbo frames are not enabled on every hop. A VLAN missing from a switch port or a trunk. Test with large pings using the do-not-fragment flag between host TEPs. Time sync Hosts and appliances drifting apart, which breaks certificates and authentication. Confirm all components use the same NTP sources and are in sync. Host state Wrong ESXi build, driver or firmware for the target release. Disks with old partitions, so vSAN cannot claim them. Leftover configuration from a previous attempt. Reimage the host rather than patching it by hand. Credentials and certificates Passwords that do not meet complexity rules, or contain characters the tooling handles badly. Host certificates generated before the hostname was final, so they do not match the FQDN. Field tip Keep a short log of every failure and its fix. After two or three projects it becomes your own troubleshooting guide."
+ },
+ {
+  "title": "VCF Deployment Prerequisites",
+  "url": "/blog/vcf-deployment-prerequisites.html",
+  "description": "What to have ready before starting a VMware Cloud Foundation bring-up.",
+  "tags": [
+   "Deployment",
+   "How-to"
+  ],
+  "date": "November 30, 2026",
+  "body": "A clean VMware Cloud Foundation (VCF) bring-up is mostly preparation. Most bring-up failures trace back to network, DNS or host readiness problems that could have been caught the week before. Requirements change between releases. Use the planning and preparation workbook and the release notes for your target version as the source of truth. 1. Plan the design first Decide the domain layout: management domain size, workload domains, and the storage type for each. Fill in the planning and preparation workbook completely before touching hardware. Agree the IP plan, VLAN IDs, naming and ownership with the network and security teams. 2. Network readiness VLANs created and trunked to every host uplink: management, vMotion, vSAN (if used), host overlay (TEP) and any edge or uplink VLANs. MTU set consistently end to end. Jumbo frames are typically required for overlay and storage networks, so test with large-packet pings across the full path. Routing in place between the management network and the other networks. A DHCP or static pool plan for host TEPs. 3. DNS, NTP and certificates Forward and reverse DNS records for every host and appliance, resolved from the deployment tooling. Reliable NTP sources reachable from all hosts and appliances. A certificate approach decided in advance: built-in CA or your enterprise CA. 4. Host readiness ESXi version, build, firmware and drivers match the compatibility requirements for the target VCF release. Hosts imaged consistently, with correct root password, SSH and NTP settings. Disks clean and eligible for vSAN, with no leftover partitions. Hardware identical across hosts in the same cluster wherever possible. 5. Licenses and downloads License keys or entitlements available and valid for the target version. Installer media and deployment tooling downloaded and checksummed ahead of time. Outbound access or offline depot plan for downloading update bundles. Field tip Run a validation pass before the real run, and read every warning. A validation error you fix on Tuesday is far cheaper than a failed bring-up on Friday."
+ },
+ {
+  "title": "VCF Upgrade Day Runbook",
+  "url": "/blog/vcf-upgrade-day-runbook.html",
+  "description": "A step-by-step runbook for the day of a VMware Cloud Foundation upgrade.",
+  "tags": [
+   "Upgrades",
+   "Runbook"
+  ],
+  "date": "November 30, 2026",
+  "body": "This is the sequence to follow on the day itself, once the pre-check checklist is done. The exact order and steps depend on your source and target versions. Follow the order SDDC Manager presents for your environment. Before the window Confirm everyone is on the call and the change is approved. Re-run the pre-checks. Anything that changed since last time needs a decision. Confirm fresh backups exist and note their location and time. Announce the start to stakeholders. During the upgrade Start with the management domain, then move to workload domains. Apply each component in the order SDDC Manager lists, and let each finish fully before starting the next. Watch task progress and host maintenance mode. If a host will not drain, find the blocking VM instead of forcing it. After each component, check health and alarms before continuing. Log timestamps, task IDs and anything unexpected. If something fails Stop and read the error. Do not retry blindly. Check whether the failure is transient, such as a timeout, or real, such as a failed check. Reach the rollback decision point you agreed beforehand, and decide with the named owner. Collect logs before changing anything, in case you need support. After the upgrade Run a full health check across SDDC Manager, vCenter, NSX and vSAN. Test the basics: vMotion, a VM power cycle, network connectivity through the overlay, backup jobs. Check that integrations still work, such as monitoring, backup and authentication. Update documentation with the new versions and anything you changed. Send the close-out note, with versions, duration and open items. Field tip Do a short retrospective within a week. What took longer than planned? What would you check earlier next time? Feed the answers back into your checklist."
+ },
+ {
+  "title": "VCF Upgrade Pre-Check Checklist",
+  "url": "/blog/vcf-upgrade-precheck-checklist.html",
+  "description": "A field checklist to run before any VMware Cloud Foundation upgrade.",
+  "tags": [
+   "Upgrades",
+   "Field notes"
+  ],
+  "date": "November 30, 2026",
+  "body": "Most failed or stalled VMware Cloud Foundation (VCF) upgrades are decided before the upgrade starts. This is the checklist to walk through first. Always confirm details against the official release notes and the Broadcom interoperability and compatibility guides for your exact source and target versions. 1. Confirm the upgrade path Verify your current version can upgrade directly to the target, or whether an interim version is required. Check the bill of materials for the target release: SDDC Manager, vCenter, ESXi, NSX, vSAN. Check hardware and firmware against the compatibility guide, including drivers and HCL for NICs, HBAs and storage. Check that add-on products (backup, monitoring, third-party plugins) support the target version. 2. Check environment health Resolve all open alarms and failed tasks in SDDC Manager and vCenter. Confirm forward and reverse DNS for every component. Confirm NTP is in sync across hosts and appliances. Check certificate expiry dates, and expiry or lockout on service and root accounts. Check free space on appliance filesystems and datastores, and vSAN health. Confirm hosts can enter maintenance mode: DRS settings, no pinned or passthrough VMs, enough spare capacity. 3. Back up first Take file-based backups of SDDC Manager, vCenter and NSX Manager. Take VM-level snapshots or backups where policy allows, and record where they are. Export configuration you may need later, such as host profiles and distributed switch settings. 4. Run the built-in pre-checks Run the upgrade pre-check from SDDC Manager for the domain, and fix every error before scheduling. Treat warnings as questions to answer, not noise to ignore. 5. Stage and schedule Download the upgrade bundles ahead of the window. Pick a window with a rollback decision point, and write down who decides. Upgrade the management domain before workload domains, following the order shown in SDDC Manager. Field tip Keep a running log during the upgrade with timestamps, task IDs and any workarounds. It saves hours if you need support, and it becomes the start of your next runbook."
+ }
+]
